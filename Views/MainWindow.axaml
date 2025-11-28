@@ -1,0 +1,64 @@
+<Window xmlns="https://github.com/avaloniaui"
+		xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+		xmlns:vm="using:SimpleToDoList.ViewModels"
+		xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+		xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+		mc:Ignorable="d" d:DesignWidth="600" d:DesignHeight="500"
+		x:Class="SimpleToDoList.Views.MainWindow"
+		x:DataType="vm:MainWindowViewModel"
+		Width="600" Height="500"
+		Icon="/Assets/avalonia-logo.ico"
+		Title="Простой список дел">
+
+	<Design.DataContext>
+		<!-- This only sets the DataContext for the previewer in an IDE,
+		to set the actual DataContext for runtime, set the DataContext property in code (look at App.axaml.cs) -->
+		<vm:MainWindowViewModel/>
+	</Design.DataContext>
+	<Grid RowDefinitions="Auto, *, Auto, Auto"
+		  x:Name="Root">
+		<TextBlock Grid.Row="0" Classes="h1" Text="Список дел на день"/>
+		<ScrollViewer Grid.Row="1">
+			<ItemsControl ItemsSource="{Binding ToDoItems}">
+				<ItemsControl.ItemTemplate>
+					<DataTemplate DataType="vm:ToDoItemViewModel">
+						<Grid ColumnDefinitions="Auto, *, Auto">
+							<CheckBox  Grid.Column="0"
+									   IsChecked="{Binding IsChecked}"/>
+							<TextBox Grid.Column="1"
+									 Text="{Binding Content}"/>  
+							<Button Grid.Column="2"
+									Command="{Binding #Root.((vm:MainWindowViewModel)DataContext).RemoveItemCommand}"
+									CommandParameter="{Binding .}">
+								<PathIcon Data="{DynamicResource delete_regular}" Foreground="Red"/>
+							</Button>
+						</Grid>
+					</DataTemplate>
+				</ItemsControl.ItemTemplate>
+			</ItemsControl>
+		</ScrollViewer>
+		<TextBox Grid.Row="2"
+				 Text="{Binding NewItemContent}"
+				 Watermark="Добавить новый элемент">
+			<TextBox.InnerRightContent>
+				<Button Command="{Binding AddItemCommand}">
+					<PathIcon Data="{DynamicResource add_square_regular}" Foreground="Green"/>
+				</Button>
+			</TextBox.InnerRightContent>
+			<TextBox.InnerLeftContent>
+				<TimePicker SelectedTime="{Binding TimeContent}"
+							ClockIdentifier="24HourClock"
+							MinuteIncrement="15"/>
+			</TextBox.InnerLeftContent>
+			<TextBox.KeyBindings>
+				<KeyBinding Command="{Binding AddItemCommand}" Gesture="Enter" />
+			</TextBox.KeyBindings>
+		</TextBox>
+		<StackPanel Grid.Row="3" Orientation="Horizontal" Height="50" HorizontalAlignment="Center">
+			<Button Classes="b1" Command="{Binding SaveCommand}" Content="Записать"/>
+			<Button Classes="b1" Command="{Binding RestoreCommand}" Content="Прочитать"/>
+		</StackPanel>
+	</Grid>
+
+
+</Window>
