@@ -24,7 +24,7 @@ namespace SimpleToDoList.ViewModels
         [NotifyCanExecuteChangedFor(nameof(AddItemCommand))] //Этот атрибут будет делать недействительной команду каждый раз при изменении свойства
         private string? _newItemContent;
         [ObservableProperty]
-        private TimeSpan? _timeContent;
+        private TimeSpan? _newTimeContent;
 
         //public TimeSpan? TimeContent {get; set}
 
@@ -40,9 +40,16 @@ namespace SimpleToDoList.ViewModels
         ///Добавляет элемент в список
         [RelayCommand(CanExecute = nameof(CanAddItem))]
         public void AddItem()
-        {   string tt;
-            ToDoItems.Add(new ToDoItemViewModel() { Content = TimeContent.ToString() + " | " + NewItemContent });
+        {
+            string tt;
+            ToDoItems.Add(new ToDoItemViewModel()
+            {
+                //Content = TimeContent.ToString() + " | " + NewItemContent,
+                Ttime = NewTimeContent,
+                Content = NewItemContent
+            });
             NewItemContent = null;
+            NewTimeContent = null;
         }
 
         ///Удаляет данный элемент из списка
